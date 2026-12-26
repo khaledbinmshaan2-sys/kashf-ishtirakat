@@ -186,7 +186,7 @@ def main(paths):
         alive = (end - last[0]).days <= (per or 31) * 1.35
         fee = sum(x[4] for x in pay)
         note = []
-        if box in 'ABC': note.append('آخر خصم قريب، شكله شغال' if alive else 'ما انخصم من فترة، شكله واقف')
+        if box in 'ABC': note.append('انخصم مرة وحدة، ممكن سنوي ويتجدد، تأكد منه' if len(days) == 1 else 'آخر خصم قريب، شكله شغال' if alive else 'ما انخصم من فترة، شكله واقف')
         if len(days) > 1 and not cyc and box in 'AB': note.append('مواعيده مو ثابتة، ممكن أكثر من اشتراك أو تغيير باقة')
         same = [b for a, b in zip(pay, pay[1:]) if a[1] == b[1] and (b[0] - a[0]).days <= 1 and a[3] == b[3]]
         if same and box in 'ABC': note.append(f'ممكن مخصوم مرتين يوم {same[0][0]}')
